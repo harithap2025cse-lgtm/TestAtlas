@@ -46,13 +46,13 @@ let userModel = mongoose.model("users",userSchema)
 app.post('/register',(req,res)=>{
     let body=req.body
     userModel.create(body)
-    .then(()=>console.log("user registered successfully"))
+    .then(()=>res.send("user registered successfully"))
     .catch((err)=>console.log(err))
 })
 
 app.get('/users',(req,res)=>{
     userModel.find()
-    .then((data)=>console.log(data))
+    .then((data)=>res.send(data))
     .catch((err)=>console.log(err))
 })
 
